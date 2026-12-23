@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undertone: hear the feeling in a sentence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <strong>Undertone</strong>
+    <span id="status" role="status">Checking server</span>
+  </header>
+
+  <main>
+    <section class="write">
+      <h1>What’s underneath your sentence?</h1>
+      <p class="lede">Write how you feel in English. The model reads it and weighs six emotions.</p>
+
+      <div class="box">
+        <textarea id="text" maxlength="2000" rows="4" aria-label="Your sentence" placeholder="I didn’t expect to see you here…"></textarea>
+        <div class="bar">
+          <span id="count">0 / 2000</span>
+          <button id="go" disabled>Read emotion</button>
+        </div>
+      </div>
+      <p id="error" role="alert"></p>
+
+      <div class="examples" aria-label="Example sentences">
+        <button>I finally got the job and I can’t stop smiling</button>
+        <button>The house feels so empty since she left</button>
+        <button>Why would they lie to me like that</button>
+        <button>I keep hearing footsteps and I’m home alone</button>
+      </div>
+    </section>
+
+    <section class="read" aria-live="polite">
+      <canvas id="orb" width="640" height="640" aria-hidden="true"></canvas>
+      <h2 id="emotion">Waiting for words</h2>
+      <p id="confidence">The shape changes with the feeling.</p>
+      <ul id="bars"></ul>
+    </section>
+
+    <section class="history" id="historyWrap" hidden>
+      <h3>Earlier readings</h3>
+      <ol id="history"></ol>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
