@@ -3,5 +3,5 @@ uvicorn[standard]==0.34.0
 pydantic==2.10.4
 # Match these three to the versions you trained the model with
 tensorflow-cpu==2.18.0
-keras==3.8.0
+keras==3.15.1
 numpy==2.0.2
